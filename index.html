@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Para ti 💖</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', sans-serif;
+      background: linear-gradient(135deg, #ff9a9e, #fad0c4);
+      height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      overflow: hidden;
+    }
+    .card {
+      background: white;
+      padding: 30px;
+      border-radius: 20px;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+      animation: fadeIn 2s ease;
+    }
+    h1 {
+      font-size: 2.5em;
+      color: #e91e63;
+      margin-bottom: 10px;
+    }
+    p {
+      font-size: 1.2em;
+      color: #333;
+    }
+    @keyframes fadeIn {
+      from {opacity: 0; transform: translateY(30px);}
+      to {opacity: 1; transform: translateY(0);}
+    }
+    .corazones {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      overflow: hidden;
+    }
+    .corazon {
+      position: absolute;
+      color: #e91e63;
+      font-size: 20px;
+      animation: flotar 5s linear infinite;
+    }
+    @keyframes flotar {
+      0% {transform: translateY(100vh) scale(0.5);}
+      100% {transform: translateY(-10vh) scale(1);}
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>💖 Para la niña mas hermosa💖</h1>
+    <p>Desde que llego a mi vida me devolvio la luz y las ganas de volver 
+        a confiar y amar nuevamente y enserioo la amoo muchoo mi princesa 
+        es lo mejor que me haya pasado y siempre sera lo mas preciado para mi
+        y espero le guste este pequeño detalle, no es mucho pero se lo hice con mucho amor 🥺🥺
+       Es lo mas importante para mi no ahi nadie con quien yo quiero estar que no sea usted .  
+       la amo con toda mi alma, por que lo que muere es el corazon pero lo que vive
+       para siempre es el alma y mi niña mi pequeña🥹💕. ❤️</p>
+  </div>
+
+  <div class="corazones"></div>
+  
+  <!-- 🎶 Música de fondo -->
+ <audio id="miMusica" loop>
+  <source src="anuel_aa_karol_g_secreto_letra_lyrics_mp3_3856.mp3" type="audio/mpeg">
+</audio>
+
+<button onclick="document.getElementById('miMusica').play()">
+  🎶 Reproducir música
+</button>
+  <script>
+    // 🌹 Generar corazones flotando
+    const cont = document.querySelector('.corazones');
+    function crearCorazon() {
+      const corazon = document.createElement('div');
+      corazon.classList.add('corazon');
+      corazon.textContent = '❤️';
+      corazon.style.left = Math.random() * 100 + 'vw';
+      corazon.style.fontSize = Math.random() * 20 + 15 + 'px';
+      corazon.style.animationDuration = (Math.random() * 3 + 2) + 's';
+      cont.appendChild(corazon);
+
+      setTimeout(() => {
+        corazon.remove();
+      }, 5000);
+    }
+    setInterval(crearCorazon, 500);
+  </script>
+</body>
+</html>
